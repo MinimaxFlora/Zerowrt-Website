@@ -2,6 +2,8 @@ name: Update OTA index
 
 on:
   workflow_dispatch:
+  repository_dispatch:
+    types: [sync]
   schedule:
     # 每 30 分钟跟随一次最新构建；也可以手动触发
     - cron: "*/30 * * * *"
