@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "generator": "Zerowrt-Website gen_site_data.py",
-  "generated": 1796236752,
+  "generated": 1796238036,
   "dist": "ZeroWrt",
   "devices": {
     "generic+bios": {
@@ -39,30 +39,6 @@
       "target": "mediatek/filogic",
       "url": "https://github.com/MinimaxFlora/ZeroWrt/releases/download/mediatek_filogic/zerowrt-42629355038-mediatek-filogic-ruijie_rg-x60-new-squashfs-sysupgrade.bin",
       "version": "20261109"
-    },
-    "x86_64+bios": {
-      "version": "25.12.6",
-      "build_date": 1795995453,
-      "target": "x86/64",
-      "device": "x86_64",
-      "label": "ZeroWrt x86_64 (BIOS)",
-      "url": "https://github.com/MinimaxFlora/ZeroWrt/releases/download/X86_64/zerowrt-x86-64-generic-squashfs-combined.img.gz",
-      "sha256": "49f21b31e9be94d4f95cfad10f87a29422d9a6417b80a1815fd595db318c59e5",
-      "size": 277892413,
-      "file": "zerowrt-x86-64-generic-squashfs-combined.img.gz",
-      "variant": "bios"
-    },
-    "x86_64+efi": {
-      "version": "25.12.6",
-      "build_date": 1795995453,
-      "target": "x86/64",
-      "device": "x86_64",
-      "label": "ZeroWrt x86_64 (EFI)",
-      "url": "https://github.com/MinimaxFlora/ZeroWrt/releases/download/X86_64/zerowrt-x86-64-generic-squashfs-combined-efi.img.gz",
-      "sha256": "cc8f53cad943aa9805f97906e3a92ab7363e33f095a5aa4bc07fee3538e09073",
-      "size": 278098034,
-      "file": "zerowrt-x86-64-generic-squashfs-combined-efi.img.gz",
-      "variant": "efi"
     }
   }
 }
