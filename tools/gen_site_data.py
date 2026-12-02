@@ -231,6 +231,18 @@ def main(argv: list[str] | None = None) -> int:
         if not found:
             continue
 
+        # A release can carry entries merged from the previous index. Drop the ones
+        # whose file is not part of *this* release: those URLs are dead links left
+        # over from an older build and would shadow the fresh entry of the same box.
+        if assets:
+            stale = [k for k, v in found.items() if v.get("file") and v["file"] not in assets]
+            for key in stale:
+                log(f"drop stale {key} from {release.get('tag_name')}: {found[key].get('file')}")
+                found.pop(key)
+
+        if not found:
+            continue
+
         log(f"{release.get('tag_name')}: {len(found)} entr(y/ies)")
         for key, entry in found.items():
             entry = dict(entry)
