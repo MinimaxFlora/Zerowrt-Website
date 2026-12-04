@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "generator": "Zerowrt-Website gen_site_data.py",
-  "generated": 1796317320,
+  "generated": 1796409291,
   "dist": "ZeroWrt",
   "devices": {
     "generic+bios": {
@@ -41,26 +41,26 @@
       "version": "20261109"
     },
     "x86_64+bios": {
-      "version": "20261203",
-      "build_date": 1796308281,
+      "version": "20261205",
+      "build_date": 1796400218,
       "target": "x86/64",
       "device": "x86_64",
       "label": "ZeroWrt x86_64 (BIOS)",
       "url": "https://github.com/MinimaxFlora/ZeroWrt/releases/download/X86_64/zerowrt-25.12.6-x86-64-generic-squashfs-combined.img.gz",
-      "sha256": "737cb02e31258fa656f8ba782be33d28ed2ca9a6ac053df7035d5679df54f897",
-      "size": 272751943,
+      "sha256": "1c3e31fc397a9cc1b3c3dce87cf829cbaa9127957df6dc0e20d898343339b004",
+      "size": 272765473,
       "file": "zerowrt-25.12.6-x86-64-generic-squashfs-combined.img.gz",
       "variant": "bios"
     },
     "x86_64+efi": {
-      "version": "20261203",
-      "build_date": 1796308281,
+      "version": "20261205",
+      "build_date": 1796400218,
       "target": "x86/64",
       "device": "x86_64",
       "label": "ZeroWrt x86_64 (EFI)",
       "url": "https://github.com/MinimaxFlora/ZeroWrt/releases/download/X86_64/zerowrt-25.12.6-x86-64-generic-squashfs-combined-efi.img.gz",
-      "sha256": "dcc9a93e1cd4183ba89737dee91060b316e849a81c41195b04542018a4145fe2",
-      "size": 272957506,
+      "sha256": "765a9aaf7054814a9447d5178b24318b339dfd1a22d6349e2a95d27a080c22a4",
+      "size": 272970769,
       "file": "zerowrt-25.12.6-x86-64-generic-squashfs-combined-efi.img.gz",
       "variant": "efi"
     }
