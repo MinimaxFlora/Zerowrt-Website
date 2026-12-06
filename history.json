@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": 1796441985,
+  "generated": 1796590754,
   "dist": "ZeroWrt",
   "devices": {
     "ruijie_rg-x60-new": [
@@ -32,20 +32,20 @@
     ],
     "x86_64+bios": [
       {
-        "version": "20261205",
-        "build_date": 1796431834,
+        "version": "20261207",
+        "build_date": 1796581644,
         "url": "https://github.com/MinimaxFlora/ZeroWrt/releases/download/X86_64/zerowrt-25.12.6-x86-64-generic-squashfs-combined.img.gz",
-        "sha256": "5e6c0f41b5fba85ca2394f1f9b186be1624d06104eaeda6f6a842a1ceb5d77bf",
-        "size": 277867701
+        "sha256": "1afd144af4f9466211dc8633628a09ffa4fb114217a773e99e8f448ca7446d83",
+        "size": 304328285
       }
     ],
     "x86_64+efi": [
       {
-        "version": "20261205",
-        "build_date": 1796431834,
+        "version": "20261207",
+        "build_date": 1796581644,
         "url": "https://github.com/MinimaxFlora/ZeroWrt/releases/download/X86_64/zerowrt-25.12.6-x86-64-generic-squashfs-combined-efi.img.gz",
-        "sha256": "fdb719786d0969a07c077f865ec0fd9918e8a9a18fa3349334bc053f23c8d7ec",
-        "size": 278072415
+        "sha256": "106154da41754a4d8d1aa4288b5415906ee424a878b6ba61232c0e2b8738e564",
+        "size": 304534161
       }
     ]
   }
