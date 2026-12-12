@@ -115,6 +115,31 @@ function applyLang() {
 
 const state = { index: null, history: null, error: false };
 
+/* Scroll reveal: opt-in via .js-reveal so content is never hidden
+   without JS, with reduced motion, or without IntersectionObserver.
+   Dynamically rendered nodes are observed as they are created, so
+   language-switch re-renders reveal correctly too. */
+const revealObserver = (() => {
+  const reduced = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced || !('IntersectionObserver' in window)) return null;
+  document.documentElement.classList.add('js-reveal');
+  return new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+})();
+
+function reveal(node) {
+  node.classList.add('reveal');
+  if (revealObserver) revealObserver.observe(node);
+  else node.classList.add('is-visible');
+  return node;
+}
+
 function fmtBytes(bytes) {
   if (!bytes || bytes < 0) return '—';
   const units = ['B', 'KiB', 'MiB', 'GiB'];
@@ -202,7 +227,7 @@ function renderCards() {
   const newest = newestByDevice();
 
   rows.forEach(({ key, entry }) => {
-    const card = el('article', { class: 'card' });
+    const card = reveal(el('article', { class: 'card' }));
 
     const title = el('h3', { class: 'card-title', text: entry.label || key });
     const badge = el('span', {
@@ -228,7 +253,7 @@ function renderCards() {
     const shaRow = el('div', { class: 'sha' }, [
       el('span', { text: entry.sha256 || '—' })
     ]);
-    const copy = el('button', { class: 'btn', type: 'button', text: t('label.copy') });
+    const copy = el('button', { class: 'btn btn-copy', type: 'button', text: t('label.copy') });
     copy.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(entry.sha256 || '');
@@ -282,7 +307,7 @@ function renderHistory() {
     const builds = (devices[key] || []).slice(0, 8);
     if (!builds.length) return;
 
-    const block = el('section', { class: 'history-device' });
+    const block = reveal(el('section', { class: 'history-device' }));
     const label = (labels[key] && labels[key].label) || key;
     block.appendChild(el('h3', { text: label + ' · ' + key }));
 
@@ -310,20 +335,37 @@ function render() {
 }
 
 async function load() {
-  try {
-    const indexRes = await fetch('ota.json', { cache: 'no-store' });
-    if (!indexRes.ok) throw new Error('index ' + indexRes.status);
-    state.index = await indexRes.json();
-  } catch (e) {
-    state.error = true;
-  }
+  /* Fetch both files in parallel; each renders as soon as it lands
+     instead of waiting for the other. ota.json is required (failure
+     shows firmware.failed), history.json is optional (silent). */
+  let indexSettled = false;
 
-  try {
-    const historyRes = await fetch('history.json', { cache: 'no-store' });
-    if (historyRes.ok) state.history = await historyRes.json();
-  } catch (e) { /* optional */ }
+  const loadIndex = (async () => {
+    try {
+      const indexRes = await fetch('ota.json', { cache: 'no-store' });
+      if (!indexRes.ok) throw new Error('index ' + indexRes.status);
+      state.index = await indexRes.json();
+    } catch (e) {
+      state.error = true;
+    }
+    indexSettled = true;
+    render();
+  })();
 
-  render();
+  const loadHistory = (async () => {
+    try {
+      const historyRes = await fetch('history.json', { cache: 'no-store' });
+      if (!historyRes.ok) throw new Error('history ' + historyRes.status);
+      state.history = await historyRes.json();
+      renderHistory();
+    } catch (e) {
+      /* optional: if the index already rendered, settle the history
+         area to its empty state; otherwise render() above will. */
+      if (indexSettled) renderHistory();
+    }
+  })();
+
+  await Promise.allSettled([loadIndex, loadHistory]);
 }
 
 document.getElementById('lang-toggle')?.addEventListener('click', () => {
@@ -331,6 +373,8 @@ document.getElementById('lang-toggle')?.addEventListener('click', () => {
   localStorage.setItem('zerowrt-lang', lang);
   applyLang();
 });
+
+document.querySelectorAll('.reveal').forEach((node) => reveal(node));
 
 applyLang();
 load();
