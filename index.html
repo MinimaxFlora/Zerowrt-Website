@@ -6,44 +6,45 @@
   <title>ZeroWrt · 固件下载与在线升级</title>
   <meta name="description" content="ZeroWrt 固件下载：按设备查看最新构建、SHA256、更新日志，或在 LuCI 里直接在线升级（OTA）。">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#0a0a0a">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f5f7">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/style.css?v=2">
+  <link rel="stylesheet" href="assets/style.css?v=3">
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="./" aria-label="ZeroWrt">
-      <img class="brand-logo" src="assets/logo.svg" alt="" width="32" height="32">
-      <span class="brand-name">ZeroWrt</span>
-      <span class="brand-tag">OTA</span>
-    </a>
-    <nav class="nav">
-      <a href="#firmware" data-i18n="nav.firmware">固件下载</a>
-      <a href="https://github.com/MinimaxFlora/ZeroWrt" target="_blank" rel="noopener">GitHub</a>
-      <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch language">EN</button>
-    </nav>
+    <div class="header-inner">
+      <a class="brand" href="./" aria-label="ZeroWrt">
+        <img class="brand-logo" src="assets/logo.svg" alt="" width="30" height="30">
+        <span class="brand-name">ZeroWrt</span>
+        <span class="brand-tag">OTA</span>
+      </a>
+      <nav class="nav">
+        <a href="#firmware" data-i18n="nav.firmware">固件下载</a>
+        <a href="https://github.com/MinimaxFlora/ZeroWrt" target="_blank" rel="noopener">GitHub</a>
+        <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch language">EN</button>
+      </nav>
+    </div>
   </header>
 
   <main>
     <section class="hero">
-      <div class="hero-panel">
-        <div class="hero-inner">
-          <p class="eyebrow" data-i18n="hero.eyebrow">OPENWRT / LEDE · 自动构建</p>
-          <h1><span data-i18n="hero.title">为你的设备准备的</span><br><em>ZeroWrt</em></h1>
-          <p class="lede" data-i18n="hero.lede">
-            按设备查看最新构建、校验和与更新日志；固件内置在线升级，装好之后可以在 LuCI 里一键检查、下载并安装新版本。
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#firmware" data-i18n="hero.cta">查看固件</a>
-            <a class="btn btn-ghost" href="https://github.com/MinimaxFlora/ZeroWrt/releases" target="_blank" rel="noopener" data-i18n="hero.releases">全部 Release</a>
-          </div>
-          <div class="hero-meta">
-            <span class="meta-strip"><span data-i18n="hero.updated">索引更新时间</span> · <time id="index-time">—</time></span>
-            <span class="meta-strip">SCHEMA 2 · OTA.JSON</span>
-          </div>
+      <div class="hero-inner reveal">
+        <p class="eyebrow" data-i18n="hero.eyebrow">OPENWRT / LEDE · 自动构建</p>
+        <h1><span data-i18n="hero.title">为你的设备准备的</span><br><em>ZeroWrt</em></h1>
+        <p class="lede" data-i18n="hero.lede">
+          按设备查看最新构建、校验和与更新日志；固件内置在线升级，装好之后可以在 LuCI 里一键检查、下载并安装新版本。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#firmware" data-i18n="hero.cta">查看固件</a>
+          <a class="btn btn-ghost" href="https://github.com/MinimaxFlora/ZeroWrt/releases" target="_blank" rel="noopener" data-i18n="hero.releases">全部 Release</a>
+        </div>
+        <div class="hero-meta">
+          <span class="meta-strip"><span data-i18n="hero.updated">索引更新时间</span> · <time id="index-time">—</time></span>
+          <span class="meta-strip">SCHEMA 2 · OTA.JSON</span>
         </div>
       </div>
-      <div class="hero-art" role="img" aria-label="ZeroWrt artwork">
+      <div class="hero-art reveal" role="img" aria-label="ZeroWrt artwork">
         <div class="hero-art-card">
           <span class="art-badge">OTA READY</span>
           <pre><code>uci set ota.config.api_url='https://ota.tatalvpai.vip/ota.json'
@@ -53,7 +54,7 @@ ota check</code></pre>
       </div>
     </section>
 
-    <section id="firmware" class="section">
+    <section id="firmware" class="section reveal">
       <div class="section-head">
         <h2><span class="sec-no">01</span><span data-i18n="firmware.title">最新固件</span></h2>
         <p class="section-note" data-i18n="firmware.note">
@@ -65,7 +66,7 @@ ota check</code></pre>
       </div>
     </section>
 
-    <section id="ota" class="section">
+    <section id="ota" class="section reveal">
       <div class="section-head">
         <h2><span class="sec-no">02</span><span data-i18n="ota.title">在线升级（OTA）</span></h2>
         <p class="section-note" data-i18n="ota.note">
@@ -98,7 +99,7 @@ ota check</code></pre>
       </div>
     </section>
 
-    <section id="changelog" class="section">
+    <section id="changelog" class="section reveal">
       <div class="section-head">
         <h2><span class="sec-no">03</span><span data-i18n="changelog.title">更新日志</span></h2>
         <p class="section-note" data-i18n="changelog.note">按设备列出最近几次构建。</p>
@@ -110,18 +111,20 @@ ota check</code></pre>
   </main>
 
   <footer class="site-footer">
-    <div class="footer-strip">
-      <span>ZEROWRT · OTA INDEX</span>
-      <span data-i18n="footer.built">由 GitHub Actions 构建</span>
+    <div class="footer-inner">
+      <div class="footer-strip">
+        <span>ZEROWRT · OTA INDEX</span>
+        <span data-i18n="footer.built">由 GitHub Actions 构建</span>
+      </div>
+      <p>
+        <a href="https://github.com/MinimaxFlora/ZeroWrt" target="_blank" rel="noopener">MinimaxFlora/ZeroWrt</a>
+        ·
+        <a href="https://github.com/MinimaxFlora/Zerowrt-Website" target="_blank" rel="noopener">本站源码</a>
+      </p>
+      <p class="dim" data-i18n="footer.disclaimer">固件按现状提供，刷机有风险，请先备份配置。</p>
     </div>
-    <p>
-      <a href="https://github.com/MinimaxFlora/ZeroWrt" target="_blank" rel="noopener">MinimaxFlora/ZeroWrt</a>
-      ·
-      <a href="https://github.com/MinimaxFlora/Zerowrt-Website" target="_blank" rel="noopener">本站源码</a>
-    </p>
-    <p class="dim" data-i18n="footer.disclaimer">固件按现状提供，刷机有风险，请先备份配置。</p>
   </footer>
 
-  <script src="assets/app.js?v=2"></script>
+  <script src="assets/app.js?v=3"></script>
 </body>
 </html>
